@@ -14,12 +14,13 @@ h1{font-size:clamp(26px,3.4vw,40px);margin-bottom:12px}
 header p{color:#6B6076;max-width:640px;margin:0 auto;font-size:16.5px;line-height:1.65}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1240px;margin:0 auto}
 .card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 34px rgba(42,25,54,.12);display:flex;flex-direction:column}
-.card .thumb{height:210px;background:#eee center top/cover;display:block}
-.t-a{background-image:linear-gradient(160deg,#4E0E63,#8A3AA5)}
-.t-b{background-image:linear-gradient(160deg,#FDFBF6,#EEF6DA)}
-.t-c{background-image:linear-gradient(160deg,#5EC5E8,#FFCE00)}
-.thumb{display:grid;place-items:center;font-family:'Comfortaa';font-weight:700;font-size:22px}
-.t-a{color:#fff}.t-b{color:#3D3247}.t-c{color:#241C2E}
+.card .thumb{display:block;position:relative;height:230px;overflow:hidden}
+.card .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:.35s}
+.card .thumb:hover img{transform:scale(1.04)}
+.card .thumb .peek{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;text-align:center;
+  color:#fff;font-weight:700;font-size:14px;background:linear-gradient(transparent,rgba(42,25,54,.75));
+  opacity:0;transition:.25s}
+.card .thumb:hover .peek{opacity:1}
 .card .body{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card h2{font-size:21px}
 .card .desc{font-size:15px;line-height:1.6;color:#57506?}
@@ -44,7 +45,7 @@ code{background:#EDE7F3;padding:2px 7px;border-radius:6px;font-size:13.5px}
 
 <div class="grid">
   <div class="card">
-    <a class="thumb t-a" href="a-teczowa-kraina.html">A - Tęczowa kraina</a>
+    <a class="thumb" href="a-teczowa-kraina.html"><img src="assets/thumb-a.jpg" alt="Podgląd wariantu A"><span class="peek">Kliknij, aby obejrzeć cały wariant A</span></a>
     <div class="body">
       <h2>A - Tęczowa kraina</h2>
       <p class="desc">Najbardziej „przedszkolny" wariant. Fioletowy hero z tęczą prosto z logo, maskotki na pierwszym planie, dużo koloru i zabawy.</p>
@@ -58,7 +59,7 @@ code{background:#EDE7F3;padding:2px 7px;border-radius:6px;font-size:13.5px}
   </div>
 
   <div class="card">
-    <a class="thumb t-b" href="b-domowe-cieplo.html">B - Domowe ciepło</a>
+    <a class="thumb" href="b-domowe-cieplo.html"><img src="assets/thumb-b.jpg" alt="Podgląd wariantu B"><span class="peek">Kliknij, aby obejrzeć cały wariant B</span></a>
     <div class="body">
       <h2>B - Domowe ciepło</h2>
       <p class="desc">Spokojny, elegancki wariant dla rodziców. Jasne tło, miękkie kształty, zdjęcia na pierwszym planie, kolory marki jako akcenty.</p>
@@ -72,7 +73,7 @@ code{background:#EDE7F3;padding:2px 7px;border-radius:6px;font-size:13.5px}
   </div>
 
   <div class="card">
-    <a class="thumb t-c" href="c-wesola-wycinanka.html">C - Wesoła wycinanka</a>
+    <a class="thumb" href="c-wesola-wycinanka.html"><img src="assets/thumb-c.jpg" alt="Podgląd wariantu C"><span class="peek">Kliknij, aby obejrzeć cały wariant C</span></a>
     <div class="body">
       <h2>C - Wesoła wycinanka</h2>
       <p class="desc">Odważny wariant w stylu papierowej wycinanki: grube kontury, kolorowe cienie, przewijający się pasek z ofertą.</p>
