@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockup C - Wesoła wycinanka | Przedszkole Przytulanka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#82B900; --orange:#F77E0B; --pink:#EA76AC; --purple:#6A1485;
+  --yellow:#FFCE00; --sky:#5EC5E8;
+  --paper:#FFFDF7; --ink:#241C2E; --line:#241C2E;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Karla',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.disp{font-family:'Baloo 2',cursive;line-height:1.15}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* paper grain */
+body::after{content:"";position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:3px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;padding:12px 5vw}
+nav .brand img{height:50px;display:block}
+nav ul{display:flex;gap:8px;list-style:none;align-items:center}
+nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:8px 14px;
+  border:2.5px solid transparent;border-radius:12px;transition:.15s}
+nav a:hover{border-color:var(--line);background:var(--yellow);transform:rotate(-1.5deg)}
+nav .cta{background:var(--pink);color:#fff;border-color:var(--line);box-shadow:4px 4px 0 var(--line)}
+nav .cta:hover{background:var(--pink);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding:70px 5vw 0;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;align-items:center;max-width:1180px;margin:0 auto}
+.sticker{display:inline-block;background:var(--yellow);border:3px solid var(--line);border-radius:14px;
+  padding:8px 18px;font-weight:700;font-size:14.5px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--line);margin-bottom:26px}
+.hero h1{font-size:clamp(38px,6vw,72px);font-weight:800;margin-bottom:20px}
+.hero h1 .w1{color:var(--green)} .hero h1 .w2{color:var(--orange)}
+.hero h1 .w3{color:var(--pink)} .hero h1 .w4{color:var(--purple)}
+.hero p{font-size:clamp(16px,1.8vw,19px);max-width:520px;margin-bottom:32px;font-weight:500}
+.btn{display:inline-block;text-decoration:none;font-family:'Baloo 2';font-weight:700;font-size:18px;
+  border:3px solid var(--line);border-radius:16px;padding:14px 30px;box-shadow:6px 6px 0 var(--line);transition:.15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--line)}
+.btn-1{background:var(--green);color:#fff}
+.btn-2{background:#fff;color:var(--ink);margin-left:14px}
+.hero-art{position:relative}
+.hero-art .frame{border:4px solid var(--line);border-radius:30px;overflow:hidden;box-shadow:12px 12px 0 var(--purple);transform:rotate(2deg)}
+.hero-art .frame img{display:block;width:100%;height:400px;object-fit:cover}
+.hero-art .m{position:absolute;filter:drop-shadow(4px 6px 0 rgba(36,28,46,.25))}
+.hero-art .m1{height:210px;left:-64px;bottom:-44px;transform:rotate(-8deg);animation:sway 5s ease-in-out infinite}
+.hero-art .m2{height:130px;right:-40px;bottom:-30px;transform:rotate(10deg);animation:sway 5s ease-in-out 1.2s infinite}
+@keyframes sway{50%{transform:rotate(4deg) translateY(-10px)}}
+.hero-strip{margin-top:60px;background:var(--purple);border-top:3px solid var(--line);border-bottom:3px solid var(--line);
+  padding:14px 0;overflow:hidden;white-space:nowrap}
+.hero-strip span{font-family:'Baloo 2';font-weight:700;color:#fff;font-size:19px;padding:0 26px;display:inline-block}
+.hero-strip span i{color:var(--yellow);font-style:normal}
+.marquee{display:inline-block;animation:scroll 26s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ===== SECTIONS ===== */
+section{padding:82px 5vw}
+.tag{display:inline-block;font-family:'Baloo 2';font-weight:700;font-size:14px;letter-spacing:.06em;
+  text-transform:uppercase;border:3px solid var(--line);border-radius:999px;padding:5px 16px;transform:rotate(-1.5deg);background:#fff}
+h2.big{font-size:clamp(30px,4vw,48px);font-weight:800;margin:16px 0 12px}
+p.sub{font-weight:500;max-width:560px;font-size:16.5px}
+
+/* aktualnosci */
+.news .head{text-align:center;margin-bottom:44px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.news-card{background:#fff;border:4px solid var(--line);border-radius:24px;overflow:hidden;transition:.18s;display:flex;flex-direction:column}
+.news-card:nth-child(1){box-shadow:8px 8px 0 var(--green)}
+.news-card:nth-child(2){box-shadow:8px 8px 0 var(--orange)}
+.news-card:nth-child(3){box-shadow:8px 8px 0 var(--pink)}
+.news-card:hover{transform:translate(3px,3px)}
+.news-card img{width:100%;height:180px;object-fit:cover;border-bottom:4px solid var(--line)}
+.news-card .nc-body{padding:20px 22px 24px}
+.news-card .date{display:inline-block;border:2.5px solid var(--line);border-radius:999px;padding:2px 12px;
+  font-weight:700;font-size:12px;background:var(--yellow)}
+.news-card h3{font-size:19px;font-weight:700;margin:10px 0 6px}
+.news-card p{font-size:14.5px;font-weight:500;line-height:1.6}
+
+/* kadra */
+.crew{background:var(--paper)}
+.crew .head{text-align:center;margin-bottom:44px}
+.crew-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:1000px;margin:0 auto}
+.crew-card{display:block;text-decoration:none;color:inherit;border:4px solid var(--line);border-radius:24px;
+  overflow:hidden;background:#fff;transition:.18s;position:relative}
+.crew-card:nth-child(3n+1){box-shadow:8px 8px 0 var(--orange)}
+.crew-card:nth-child(3n+2){box-shadow:8px 8px 0 var(--green)}
+.crew-card:nth-child(3n){box-shadow:8px 8px 0 var(--pink)}
+.crew-card:hover{transform:translate(3px,3px) rotate(-1deg)}
+.crew-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-bottom:4px solid var(--line)}
+.crew-card .cc-body{padding:14px 18px 18px}
+.crew-card .cc-body strong{font-family:'Baloo 2';font-size:17px;display:block}
+.crew-card .cc-body span{font-size:13px;font-weight:600;color:#6c6478}
+.crew-note{text-align:center;margin-top:36px;font-weight:700}
+
+/* modal bio */
+.bio-modal{position:fixed;inset:0;display:none;place-items:center;z-index:100;padding:20px}
+.bio-modal:target{display:grid}
+.bio-modal .shade{position:absolute;inset:0;background:rgba(36,28,46,.6)}
+.bio-modal .box{position:relative;background:#fff;border:4px solid var(--line);border-radius:26px;max-width:640px;
+  max-height:84vh;overflow:auto;padding:34px 36px;box-shadow:12px 12px 0 var(--yellow)}
+.bio-modal .box img{float:right;width:150px;border:3px solid var(--line);border-radius:18px;margin:0 0 14px 18px}
+.bio-modal h3{font-size:26px;margin-bottom:2px}
+.bio-modal .role{font-weight:700;color:var(--pink);font-size:14px;margin-bottom:14px}
+.bio-modal p{font-size:15.5px;font-weight:500;line-height:1.75}
+.bio-modal .close{position:absolute;top:12px;right:14px;background:var(--pink);color:#fff;font-weight:800;
+  width:40px;height:40px;border:3px solid var(--line);border-radius:50%;display:grid;place-items:center;text-decoration:none}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.about .photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about .photos img{width:100%;height:190px;object-fit:cover;border:4px solid var(--line);border-radius:22px}
+.about .photos img:nth-child(1){grid-column:1/3;height:220px;box-shadow:8px 8px 0 var(--orange)}
+.about .photos img:nth-child(2){box-shadow:8px 8px 0 var(--green)}
+.about .photos img:nth-child(3){box-shadow:8px 8px 0 var(--pink)}
+.about p.body{font-size:17px;line-height:1.8;margin-top:16px;font-weight:500}
+
+/* groups */
+.groups{background:var(--sky);border-top:3px solid var(--line);border-bottom:3px solid var(--line);position:relative}
+.groups .head{text-align:center;margin-bottom:52px}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.g-card{background:#fff;border:4px solid var(--line);border-radius:28px;padding:34px 26px 28px;text-align:center;transition:.18s}
+.g-card.s1{box-shadow:10px 10px 0 var(--orange)}
+.g-card.s2{box-shadow:10px 10px 0 var(--green)}
+.g-card.s3{box-shadow:10px 10px 0 var(--pink)}
+.g-card:hover{transform:translate(4px,4px)}
+.g-card.s1:hover{box-shadow:6px 6px 0 var(--orange)}
+.g-card.s2:hover{box-shadow:6px 6px 0 var(--green)}
+.g-card.s3:hover{box-shadow:6px 6px 0 var(--pink)}
+.g-card .m-wrap{height:170px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:16px}
+.g-card .m-wrap img{height:100%;width:auto;object-fit:contain}
+.g-card.s1 .m-wrap img{height:70%}
+.g-card h3{font-size:28px;font-weight:800}
+.g-card .age{display:inline-block;border:2.5px solid var(--line);border-radius:999px;padding:3px 14px;
+  font-weight:700;font-size:13px;margin:8px 0 14px}
+.s1 .age{background:var(--orange);color:#fff} .s2 .age{background:var(--green);color:#fff} .s3 .age{background:var(--pink);color:#fff}
+.g-card p{font-size:15px;font-weight:500;line-height:1.65}
+
+/* offer */
+.offer .head{text-align:center;margin-bottom:48px}
+.o-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.o-box{border:4px solid var(--line);border-radius:24px;padding:28px;background:#fff;transition:.18s}
+.o-box:hover{transform:rotate(-1deg)}
+.o-box .num{font-family:'Baloo 2';font-weight:800;font-size:34px;line-height:1;margin-bottom:12px}
+.o-box:nth-child(1) .num{color:var(--green)} .o-box:nth-child(2) .num{color:var(--orange)}
+.o-box:nth-child(3) .num{color:var(--pink)} .o-box:nth-child(4) .num{color:var(--purple)}
+.o-box:nth-child(5) .num{color:var(--sky)} .o-box:nth-child(6) .num{color:#c9a300}
+.o-box h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.o-box p{font-size:14.5px;font-weight:500;line-height:1.6}
+
+/* quote */
+.quote{background:var(--yellow);border-top:3px solid var(--line);border-bottom:3px solid var(--line);text-align:center}
+.quote blockquote{font-family:'Baloo 2';font-weight:600;font-size:clamp(22px,3.2vw,36px);max-width:900px;margin:0 auto 18px;line-height:1.35}
+.quote cite{font-style:normal;font-weight:700;font-size:16px}
+.quote .mascots{display:flex;justify-content:center;align-items:flex-end;gap:44px;margin-top:34px}
+.quote .mascots img:nth-child(1){height:135px}
+.quote .mascots img:nth-child(2){height:100px}
+.quote .mascots img:nth-child(3){height:155px}
+
+/* gallery */
+.gallery .head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px;margin-bottom:40px}
+.g-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.g-strip img{width:100%;height:240px;object-fit:cover;border:4px solid var(--line);border-radius:24px;transition:.2s}
+.g-strip img:nth-child(1){box-shadow:8px 8px 0 var(--green)}
+.g-strip img:nth-child(2){box-shadow:8px 8px 0 var(--orange)}
+.g-strip img:nth-child(3){box-shadow:8px 8px 0 var(--pink)}
+.g-strip img:nth-child(4){box-shadow:8px 8px 0 var(--purple)}
+.g-strip img:hover{transform:translate(3px,3px) rotate(-1deg)}
+
+/* contact */
+.contact{background:var(--purple);border-top:3px solid var(--line);color:#fff}
+.contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.contact .tag{color:var(--ink)}
+.contact h2.big{color:#fff}
+.contact .info{font-size:17px;line-height:2;font-weight:500;overflow-wrap:anywhere}
+.contact .tels{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap}
+.contact .tel{text-decoration:none;font-family:'Baloo 2';font-weight:700;font-size:17px;background:var(--yellow);
+  color:var(--ink);border:3px solid var(--line);border-radius:14px;padding:12px 22px;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.contact .tel:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 rgba(0,0,0,.35)}
+.contact .mapbox{border:4px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:10px 10px 0 var(--yellow);
+  background:url('assets/plac3.jpg') center/cover;min-height:300px;display:grid;place-items:center}
+.contact .mapbox span{background:#fff;color:var(--ink);font-family:'Baloo 2';font-weight:700;
+  border:3px solid var(--line);border-radius:999px;padding:10px 22px}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:46px 5vw 30px;text-align:center}
+footer img{height:70px;margin-bottom:18px}
+footer .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+footer a{color:var(--yellow);text-decoration:none;font-weight:700;font-size:15px}
+footer a:hover{text-decoration:underline}
+footer small{opacity:.5}
+
+/* menu mobilne */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:10px}
+.burger span{display:block;width:26px;height:3.5px;border-radius:3px;background:var(--ink);transition:.25s}
+#navtoggle{display:none}
+@media(max-width:960px){
+  .hero .grid,.about .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
+  .g-grid,.o-grid{grid-template-columns:minmax(0,1fr)}
+  .news-grid{grid-template-columns:minmax(0,1fr)}
+  .crew-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .bio-modal .box img{width:110px}
+  .g-strip{grid-template-columns:repeat(2,1fr)}
+  .burger{display:flex}
+  nav{flex-wrap:wrap}
+  nav ul{flex-basis:100%;flex-direction:column;gap:6px;max-height:0;overflow:hidden;transition:max-height .3s ease}
+  #navtoggle:checked ~ ul{max-height:440px;padding:12px 0 18px}
+  nav ul a{display:block;text-align:center}
+  #navtoggle:checked ~ .burger span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+  #navtoggle:checked ~ .burger span:nth-child(2){opacity:0}
+  #navtoggle:checked ~ .burger span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+  .hero-art{margin-top:36px;max-width:420px}
+  .hero-art .m1{height:130px;left:-16px;bottom:-26px}
+  .hero-art .m2{height:88px;right:-6px;bottom:-18px}
+  .btn-2{margin-left:0;margin-top:12px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#"><img src="assets/logo-tablica.png" alt="Przedszkole Przytulanka"></a>
+  <input type="checkbox" id="navtoggle">
+  <label class="burger" for="navtoggle" aria-label="Menu"><span></span><span></span><span></span></label>
+  <ul>
+    <li><a href="#oferta">Oferta</a></li>
+    <li><a href="#grupy">Grupy</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#onas">O nas</a></li>
+    <li><a class="cta" href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="grid">
+    <div>
+      <span class="sticker">✂️ Sulejówek, ul. Kolbego 10b</span>
+      <h1><span class="w1">Mądre</span> <span class="w2">zabawy</span>,<br><span class="w3">wielkie</span> <span class="w4">sprawy</span></h1>
+      <p>Niepubliczne przedszkole, w którym nauka jest zaklęta w zabawie, a grupy są tak małe, że każde dziecko jest widziane.</p>
+      <a class="btn btn-1" href="#kontakt">Zapisz dziecko</a>
+      <a class="btn btn-2" href="#grupy">Zobacz grupy</a>
+    </div>
+    <div class="hero-art">
+      <div class="frame"><img src="assets/plac2.jpg" alt="Dzieci na placu zabaw Przytulanki"></div>
+      <img class="m m1" src="assets/krolik.svg" alt="Zajączek">
+      <img class="m m2" src="assets/kaczuszka.svg" alt="Kaczuszka">
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="marquee">
+      <span>🎵 Rytmika <i>·</i></span><span>🇬🇧 Angielski przez zabawę <i>·</i></span><span>🎭 Teatr <i>·</i></span>
+      <span>🌳 Wycieczki przyrodnicze <i>·</i></span><span>🧩 Logopeda i psycholog <i>·</i></span><span>👨‍👩‍👧 Grupy do 15 osób <i>·</i></span>
+      <span>🎵 Rytmika <i>·</i></span><span>🇬🇧 Angielski przez zabawę <i>·</i></span><span>🎭 Teatr <i>·</i></span>
+      <span>🌳 Wycieczki przyrodnicze <i>·</i></span><span>🧩 Logopeda i psycholog <i>·</i></span><span>👨‍👩‍👧 Grupy do 15 osób <i>·</i></span>
+    </div>
+  </div>
+</header>
+
+<section class="news" id="aktualnosci">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Aktualności</span>
+      <h2 class="big">Co słychać w Przytulance?</h2>
+    </div>
+    <div class="news-grid">
+      <article class="news-card">
+        <img src="assets/news-rekrutacja.jpg" alt="Rekrutacja 2026/2027">
+        <div class="nc-body">
+          <span class="date">Rekrutacja</span>
+          <h3>Trwa rekrutacja na rok 2026/2027</h3>
+          <p>Zapraszamy dzieci w wieku 2,5-6 lat. Liczba miejsc ograniczona - umów się na spotkanie.</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <img src="assets/news-przedszkole.jpg" alt="Nasze przedszkole">
+        <div class="nc-body">
+          <span class="date">Ogłoszenie</span>
+          <h3>Przyjmujemy dzieci z orzeczeniami</h3>
+          <p>Zapewniamy zajęcia specjalistyczne: logopedę, psychologa i pedagoga specjalnego.</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <img src="assets/news-zapraszamy.jpg" alt="Zapraszamy">
+        <div class="nc-body">
+          <span class="date">Wydarzenia</span>
+          <h3>Zapraszamy do Przytulanki!</h3>
+          <p>Dni otwarte, przedstawienia i wycieczki ogłaszamy na bieżąco.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="onas">
+  <div class="wrap grid">
+    <div class="photos">
+      <img src="assets/plac1.jpg" alt="Ogród Przytulanki">
+      <img src="assets/sala1.jpg" alt="Sala Kaczuszek">
+      <img src="assets/plac4.jpg" alt="Plac zabaw">
+    </div>
+    <div>
+      <span class="tag">Kilka słów o nas</span>
+      <h2 class="big">Kraina mądrych zabaw</h2>
+      <p class="body">Przedszkole Przytulanka to miejsce, gdzie mały człowiek może przyjść ze swoimi wielkimi sprawami, ufny, że jego potrzeby zatryumfują nawet nad groźnym rachunkiem ekonomicznym.</p>
+      <p class="body">Miejsce, które jak magnes przyciąga ludzi chcących dzielić się z dziećmi swoją radością życia i umiejętnościami.</p>
+    </div>
+  </div>
+</section>
+
+<section class="groups" id="grupy">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Nasze grupy</span>
+      <h2 class="big">Trzy przytulanki, trzy przygody</h2>
+    </div>
+    <div class="g-grid">
+      <div class="g-card s1">
+        <div class="m-wrap"><img src="assets/kaczuszka.svg" alt="Kaczuszka"></div>
+        <h3>Kaczuszki</h3>
+        <span class="age">2,5 - 3 lata</span>
+        <p>Pierwsze przedszkolne kroki: samodzielność, zabawy manipulacyjne i mnóstwo bliskości.</p>
+      </div>
+      <div class="g-card s2">
+        <div class="m-wrap"><img src="assets/misio.svg" alt="Miś"></div>
+        <h3>Misie</h3>
+        <span class="age">4 - 5 lat</span>
+        <p>Kąciki zainteresowań, rytmika i angielski - świat robi się coraz ciekawszy.</p>
+      </div>
+      <div class="g-card s3">
+        <div class="m-wrap"><img src="assets/krolik.svg" alt="Zajączek"></div>
+        <h3>Zajączki</h3>
+        <span class="age">5 - 6 lat</span>
+        <p>Rok przed szkołą: matematyka w zabawie, teatr i własne przedstawienia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Oferta</span>
+      <h2 class="big">Co robimy w Przytulance</h2>
+    </div>
+    <div class="o-grid">
+      <div class="o-box"><div class="num">01</div><h3>Kameralne grupy</h3><p>Do 15 dzieci, domowe warunki, rodzinna atmosfera.</p></div>
+      <div class="o-box"><div class="num">02</div><h3>Rytmika 2x w tygodniu</h3><p>Muzyka, ruch i taniec - energia do wytupania.</p></div>
+      <div class="o-box"><div class="num">03</div><h3>Angielski przez zabawę</h3><p>Piosenki, gry i codzienne rytuały po angielsku.</p></div>
+      <div class="o-box"><div class="num">04</div><h3>Edukacja teatralna</h3><p>Teatry w gościnie i własne przedstawienia dzieci.</p></div>
+      <div class="o-box"><div class="num">05</div><h3>Edukacja przyrodnicza</h3><p>Wycieczki, spotkania ze zwierzętami, codzienny ogród.</p></div>
+      <div class="o-box"><div class="num">06</div><h3>Zajęcia specjalistyczne</h3><p>Logopeda, psycholog, pedagog specjalny, TUS.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="crew" id="kadra">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Kadra Przytulanki</span>
+      <h2 class="big">Poznaj ludzi, którym ufają dzieci</h2>
+    </div>
+    <div class="crew-grid">
+      <a class="crew-card" href="#bio-agata">
+        <img src="assets/kadra-agata.jpg" alt="Agata Bal">
+        <div class="cc-body"><strong>Agata Bal</strong><span>założycielka i dyrektor · kliknij</span></div>
+      </a>
+      <a class="crew-card" href="#bio-dorota">
+        <img src="assets/kadra-dorota.jpg" alt="Dorota Kwietniewska">
+        <div class="cc-body"><strong>Dorota Kwietniewska</strong><span>współwłaścicielka · kliknij</span></div>
+      </a>
+      <a class="crew-card" href="#">
+        <img src="assets/kadra-natalia.jpg" alt="Natalia Adamkiewicz">
+        <div class="cc-body"><strong>Natalia Adamkiewicz</strong><span>nauczycielka</span></div>
+      </a>
+      <a class="crew-card" href="#">
+        <img src="assets/kadra-malgorzata.jpg" alt="Małgorzata Borucka">
+        <div class="cc-body"><strong>Małgorzata Borucka</strong><span>nauczycielka</span></div>
+      </a>
+      <a class="crew-card" href="#">
+        <img src="assets/kadra-ewelina.jpg" alt="Ewelina Płochocka">
+        <div class="cc-body"><strong>Ewelina Płochocka</strong><span>nauczycielka</span></div>
+      </a>
+      <a class="crew-card" href="#">
+        <img src="assets/kadra-katarzyna.jpg" alt="Katarzyna Chilimoniuk">
+        <div class="cc-body"><strong>Katarzyna Chilimoniuk</strong><span>nauczycielka</span></div>
+      </a>
+    </div>
+    <p class="crew-note">…i jeszcze 4 osoby - <a class="btn btn-1" style="font-size:15px;padding:10px 22px" href="#">Cała kadra</a></p>
+  </div>
+</section>
+
+<div class="bio-modal" id="bio-agata">
+  <a class="shade" href="#kadra" aria-label="Zamknij"></a>
+  <div class="box">
+    <a class="close" href="#kadra">✕</a>
+    <img src="assets/kadra-agata.jpg" alt="Agata Bal">
+    <h3>Agata Bal</h3>
+    <div class="role">założycielka i dyrektor Przytulanki</div>
+    <p>Ukończyłam Studium Wychowania Przedszkolnego, następnie Wyższą Szkołę Pedagogiczną ZNP w zakresie diagnozy i terapii psychologiczno-pedagogicznej oraz doradztwa i terapii pedagogicznej, uzyskując tytuł magistra. Od 1985 roku pracuję z dziećmi w wieku przedszkolnym. Praca ta nieustannie daje mi radość i satysfakcję. W 2003 roku założyłam „Przytulankę", jestem jej właścicielem i dyrektorem. Czuwam, aby przedszkole działało sprawnie, dzieci były szczęśliwe, a rodzice czuli, że są bezpieczne w naszych rękach.</p>
+  </div>
+</div>
+<div class="bio-modal" id="bio-dorota">
+  <a class="shade" href="#kadra" aria-label="Zamknij"></a>
+  <div class="box">
+    <a class="close" href="#kadra">✕</a>
+    <img src="assets/kadra-dorota.jpg" alt="Dorota Kwietniewska">
+    <h3>Dorota Kwietniewska</h3>
+    <div class="role">współwłaścicielka</div>
+    <p>Jestem absolwentką Politechniki Warszawskiej, ale życie wprowadziło mnie w rolę wychowawcy i mamy czworga dzieci. Rola ta doprowadziła mnie do „Przytulanki" 23 lata temu. Więzy przyjaźni i fascynacji tym miejscem i jego wyjątkową misją wychowawczą na trwałe związały moje życie. Od 20 lat jestem współwłaścicielką i częścią zespołu tworzącego Przedszkole „Przytulanka".</p>
+  </div>
+</div>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>„Jest tu prawdziwie domowa atmosfera. W poczuciu bezpieczeństwa dzieci swobodnie uczą się samodzielności poprzez zabawę."</blockquote>
+    <cite>- rodzice Marty i Basi</cite>
+    <div class="mascots">
+      <img src="assets/misio.svg" alt=""><img src="assets/kaczuszka.svg" alt=""><img src="assets/krolik.svg" alt="">
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="tag">Galeria</span>
+        <h2 class="big">Zajrzyj do środka</h2>
+      </div>
+      <a class="btn btn-1" href="#">Cała galeria</a>
+    </div>
+    <div class="g-strip">
+      <img src="assets/plac1.jpg" alt="Plac zabaw">
+      <img src="assets/sala1.jpg" alt="Sala Kaczuszek">
+      <img src="assets/plac2.jpg" alt="Ogród">
+      <img src="assets/plac4.jpg" alt="Zabawki ogrodowe">
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="wrap grid">
+    <div>
+      <span class="tag">Kontakt</span>
+      <h2 class="big">Zapraszamy na Kolbego 10b</h2>
+      <p class="info">
+        Niepubliczne Przedszkole „Przytulanka"<br>
+        05-070 Sulejówek<br>
+        Otwarte <strong>7:30 - 17:00</strong><br>
+        przedszkole@przedszkoleprzytulanka.pl
+      </p>
+      <div class="tels">
+        <a class="tel" href="tel:+48506121072">📞 506 121 072</a>
+        <a class="tel" href="tel:+48508347408">📞 508 347 408</a>
+      </div>
+    </div>
+    <div class="mapbox"><span>📍 Mapa dojazdu</span></div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo-pelne.svg" alt="Przedszkole Przytulanka">
+  <div class="links">
+    <a href="#">Oferta</a><a href="#">Grupy i plan dnia</a><a href="#">Galeria</a>
+    <a href="#">O nas</a><a href="#">Statut</a><a href="#">Regulamin</a><a href="#">Kontakt</a>
+  </div>
+  <small>© 2026 Niepubliczne Przedszkole „Przytulanka" w Sulejówku</small>
+</footer>
+
+</body>
+</html>
