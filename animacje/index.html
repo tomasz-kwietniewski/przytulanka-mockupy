@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
-  <link rel="stylesheet" href="web/przytulaki.css?v=10" />
+  <link rel="stylesheet" href="web/przytulaki.css?v=11" />
   <link rel="stylesheet" href="web/przytulaki-gra.css?v=10" />
   <style>
     :root {
@@ -170,9 +170,12 @@
     .trio-label {
       font-weight: 700;
       font-size: 0.95rem;
-      padding: 4px 12px;
+      padding: 4px 14px;
       border-radius: 999px;
       background: rgba(35, 40, 76, 0.07);
+      min-width: 102px;
+      text-align: center;
+      white-space: nowrap;
     }
     .stage--purple .trio-label {
       background: rgba(255, 255, 255, 0.16);
@@ -471,14 +474,29 @@
       font-size: 0.85rem;
     }
 
+    @media (max-width: 900px) {
+      .tabs-bar { margin-bottom: 72px; }
+    }
     @media (max-width: 780px) {
-      .trio { gap: 8px; }
+      .stage { padding: 34px 14px 44px; }
+      .trio { gap: 10px; }
+      .trio .przytulak-wrap[data-mascot="kaczuszka"] { --przytulak-size: clamp(78px, 23vw, 180px); }
+      .trio .przytulak-wrap[data-mascot="krolik"]    { --przytulak-size: clamp(82px, 25vw, 195px); }
+      .trio .przytulak-wrap[data-mascot="misio"]     { --przytulak-size: clamp(80px, 24vw, 190px); }
+      .trio-label {
+        font-size: clamp(0.76rem, 3.1vw, 0.9rem);
+        padding: 4px 6px;
+        min-width: 0;
+        width: 100%;
+        max-width: 94px;
+      }
       .groups-grid { grid-template-columns: 1fr; }
       .peek-banner { grid-template-columns: 1fr; text-align: center; padding: 32px 20px; }
       .peek-banner .przytulak-wrap { margin: 0 auto; }
       .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .przytulak-tab-peeker { right: 14px; top: -64px; }
-      .przytulak-tab-peeker .przytulak-wrap { --przytulak-size: 86px !important; }
+      .tabs-bar { margin-bottom: 76px; }
+      .przytulak-tab-peeker { right: 16px; top: -64px; }
+      .przytulak-tab-peeker .przytulak-wrap { --przytulak-size: 82px !important; }
       .faq-body { grid-template-columns: minmax(0, 1fr) 72px; }
     }
   </style>
@@ -7487,8 +7505,8 @@
   </footer>
 
   <script src="web/przytulaki.js?v=10"></script>
-  <script src="web/przytulaki-sezon.js?v=10"></script>
-  <script src="web/przytulaki-gra.js?v=10"></script>
+  <script src="web/przytulaki-sezon.js?v=11"></script>
+  <script src="web/przytulaki-gra.js?v=12"></script>
   <script>
     const seasonSel = document.getElementById('season-select');
     if (seasonSel && window.PrzytulakiSezon) {

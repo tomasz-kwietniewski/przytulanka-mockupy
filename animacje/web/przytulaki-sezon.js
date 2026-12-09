@@ -247,14 +247,148 @@
     return `<div class="p-season-layer p-season-layer--${season}" aria-hidden="true">${inner}</div>`;
   }
 
+  // Zimowe przyprószenie śniegiem na konturach samych Przytulaków
+  // Wstrzykiwane do poruszających się grup SVG, więc śnieg rusza się razem z główką, uszkami i łapkami!
+  const SNOW_OVERLAYS = {
+    kaczuszka: [
+      {
+        selector: '.k-body',
+        markup: `
+          <g class="p-snow-dust" aria-hidden="true">
+            <!-- Puszysta czapeczka śniegu na czubku głowy -->
+            <path d="M5620 2640 C5950 2020 6620 1760 7320 1770 C8020 1780 8640 2040 8980 2560
+                     C8740 2720 8420 2560 8120 2660 C7780 2780 7520 2520 7180 2640
+                     C6820 2770 6520 2540 6180 2680 C5920 2780 5720 2760 5620 2640 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="110" stroke-linejoin="round"/>
+            <path d="M6220 2260 Q7300 1980 8420 2260" fill="none" stroke="#E2F3FF" stroke-width="120" stroke-linecap="round"/>
+            <!-- Delikatny płatek na ogonku -->
+            <path d="M3320 6980 C3460 6680 3980 6760 4260 7040 C4020 7260 3560 7260 3320 6980 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="95" stroke-linejoin="round"/>
+            <!-- Odrobina puchu na górze skrzydełka -->
+            <path d="M5580 7360 C6060 7000 6880 6980 7420 7220 C7240 7540 6820 7420 6440 7560 C6060 7680 5760 7580 5580 7360 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="95" stroke-linejoin="round"/>
+            <!-- Drobne białe płatki śniegu na Kaczuszce -->
+            <circle cx="6340" cy="3160" r="145" fill="#FFFFFF" stroke="#9CCDF2" stroke-width="55"/>
+            <circle cx="8540" cy="3060" r="115" fill="#FFFFFF" stroke="#9CCDF2" stroke-width="50"/>
+            <circle cx="10120" cy="3580" r="140" fill="#FFFFFF" stroke="#9CCDF2" stroke-width="55"/>
+          </g>
+        `,
+      },
+    ],
+    krolik: [
+      {
+        selector: '.r-ear-left',
+        markup: `
+          <g class="p-snow-dust" aria-hidden="true">
+            <!-- Śnieżny puch na czubku lewego ucha -->
+            <path d="M4540 4360 C4860 4160 5460 4560 6060 5260 C6340 5620 6380 5980 6120 6080
+                     C5820 6160 5660 5840 5380 5740 C5040 5620 4860 5300 4680 4940 C4520 4640 4440 4440 4540 4360 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="150" stroke-linejoin="round"/>
+            <circle cx="6720" cy="6560" r="190" fill="#FFFFFF" stroke="#9CCDF2" stroke-width="70"/>
+          </g>
+        `,
+      },
+      {
+        selector: '.r-ear-right',
+        markup: `
+          <g class="p-snow-dust" aria-hidden="true">
+            <!-- Śnieżny puch na czubku prawego ucha -->
+            <path d="M12380 2880 C12680 3020 12640 3680 12360 4420 C12140 4960 11840 5020 11680 4780
+                     C11540 4560 11640 4320 11420 4180 C11200 4040 11260 3680 11580 3320 C11900 2960 12180 2780 12380 2880 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="150" stroke-linejoin="round"/>
+            <circle cx="11040" cy="5360" r="195" fill="#FFFFFF" stroke="#9CCDF2" stroke-width="70"/>
+          </g>
+        `,
+      },
+      {
+        selector: '.r-head',
+        markup: `
+          <g class="p-snow-dust" aria-hidden="true">
+            <!-- Śnieżek na czubku główki i noska -->
+            <path d="M9020 10020 C9460 9620 10340 9640 10940 9960 C10780 10340 10340 10200 9940 10340 C9540 10460 9180 10340 9020 10020 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="135" stroke-linejoin="round"/>
+            <circle cx="12220" cy="10960" r="175" fill="#FFFFFF" stroke="#9CCDF2" stroke-width="65"/>
+          </g>
+        `,
+      },
+    ],
+    misio: [
+      {
+        selector: '.m-head',
+        markup: `
+          <g class="p-snow-dust" aria-hidden="true">
+            <!-- Śnieg na lewym uszku -->
+            <path d="M5980 4680 C6060 4060 6620 3880 7260 4260 C7120 4620 6760 4520 6480 4720 C6220 4880 6020 4860 5980 4680 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="135" stroke-linejoin="round"/>
+            <!-- Śnieg na czubku głowy -->
+            <path d="M7760 4160 C8520 3740 10240 3680 11260 4040 C11060 4440 10540 4260 10020 4440
+                     C9520 4600 9080 4280 8540 4460 C8140 4580 7840 4440 7760 4160 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="140" stroke-linejoin="round"/>
+            <path d="M8460 4040 Q9560 3860 10680 4040" fill="none" stroke="#E2F3FF" stroke-width="130" stroke-linecap="round"/>
+            <!-- Śnieg na prawym uszku -->
+            <path d="M11520 3980 C11860 3560 12460 3640 12680 4180 C12480 4480 12160 4340 11920 4440 C11660 4540 11480 4260 11520 3980 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="135" stroke-linejoin="round"/>
+            <circle cx="10720" cy="4940" r="165" fill="#FFFFFF" stroke="#9CCDF2" stroke-width="65"/>
+          </g>
+        `,
+      },
+      {
+        selector: '.m-arm-left',
+        markup: `
+          <g class="p-snow-dust" aria-hidden="true">
+            <path d="M4380 9360 C4780 8920 5540 9080 6120 9620 C5840 9960 5380 9760 4960 9820 C4580 9860 4320 9640 4380 9360 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="125" stroke-linejoin="round"/>
+          </g>
+        `,
+      },
+      {
+        selector: '.m-arm-right',
+        markup: `
+          <g class="p-snow-dust" aria-hidden="true">
+            <path d="M13160 9720 C13680 9320 14460 9340 14920 9720 C14720 10040 14280 9880 13860 9980 C13480 10060 13200 9960 13160 9720 Z"
+                  fill="#FFFFFF" stroke="#9CCDF2" stroke-width="125" stroke-linejoin="round"/>
+          </g>
+        `,
+      },
+    ],
+  };
+
+  function getMascotType(svg) {
+    if (svg.classList.contains('przytulak--kaczuszka')) return 'kaczuszka';
+    if (svg.classList.contains('przytulak--krolik')) return 'krolik';
+    if (svg.classList.contains('przytulak--misio')) return 'misio';
+    return null;
+  }
+
+  function applySnowOnMascots(stage, isWinter) {
+    stage.querySelectorAll('svg.przytulak .p-snow-dust').forEach((el) => el.remove());
+    if (!isWinter) return;
+    stage.querySelectorAll('svg.przytulak').forEach((svg) => {
+      const type = getMascotType(svg);
+      const specs = type && SNOW_OVERLAYS[type];
+      if (!specs) return;
+      specs.forEach(({ selector, markup }) => {
+        const target = svg.querySelector(selector);
+        if (!target) return;
+        target.insertAdjacentHTML('beforeend', markup);
+      });
+    });
+  }
+
   function renderAll(root = document) {
     root.querySelectorAll('[data-przytulak-season-stage]').forEach((stage) => {
       const old = stage.querySelector('.p-season-layer');
       if (old) old.remove();
       const forced = stage.dataset.przytulakSeasonStage;
       const season = forced && ['wiosna', 'lato', 'jesien', 'zima'].includes(forced) ? forced : activeSeason;
-      if (!season) return;
+      if (!season) {
+        delete stage.dataset.activeSeason;
+        applySnowOnMascots(stage, false);
+        return;
+      }
+      stage.dataset.activeSeason = season;
       stage.insertAdjacentHTML('afterbegin', buildLayer(season));
+      applySnowOnMascots(stage, season === 'zima');
     });
   }
 

@@ -336,6 +336,30 @@
   height: auto;
   opacity: 0.92;
 }
+/* Na wąskich ekranach dajemy słoneczku czystą strefę nad tytułem, żeby nie wjeżdżało pod tekst */
+@media (max-width: 720px) {
+  [data-przytulak-season-stage][data-active-season="lato"] {
+    padding-top: 76px !important;
+  }
+  .p-summer-sun {
+    top: 8px;
+    right: 12px;
+    width: 60px;
+  }
+}
+
+/* Zima: przyprószenie śniegiem bezpośrednio na Przytulakach */
+.p-snow-dust {
+  pointer-events: none;
+  animation: p-snow-fade-in 0.45s ease both;
+}
+@keyframes p-snow-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.reduced-motion .p-snow-dust {
+  animation: none !important;
+}
 .p-sun-rays {
   transform-box: view-box;
   transform-origin: 70px 70px;

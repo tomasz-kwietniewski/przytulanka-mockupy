@@ -38,7 +38,7 @@
   let soundEnabled = true;
   let audioCtx = null;
 
-  function playTone(freq, duration = 0.16, type = 'sine', slideTo = null, vol = 0.24) {
+  function playTone(freq, duration = 0.18, type = 'sine', slideTo = null, vol = 0.12) {
     if (!soundEnabled) return;
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -46,45 +46,49 @@
       if (!audioCtx) audioCtx = new AC();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
       const gain = audioCtx.createGain();
       osc.type = type;
+      filter.type = 'lowpass';
+      filter.frequency.value = 1500;
       const now = audioCtx.currentTime;
       osc.frequency.setValueAtTime(freq, now);
       if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-      osc.connect(gain);
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+      osc.connect(filter);
+      filter.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + duration + 0.03);
+      osc.stop(now + duration + 0.04);
     } catch (_) {}
   }
 
   function playMascotTone(kind) {
     if (kind === 'kaczuszka') {
-      // Jasny, dźwięczny dzwoneczek (wysoki, wyraźny)
-      playTone(1046.5, 0.22, 'triangle', null, 0.26);
-      setTimeout(() => playTone(1318.5, 0.24, 'sine', null, 0.22), 75);
+      // Miękki, ciepły dzwoneczek / kalimba (G5 -> A5, bez ostrego pisku)
+      playTone(784.0, 0.24, 'sine', null, 0.11);
+      setTimeout(() => playTone(880.0, 0.26, 'sine', null, 0.095), 75);
     } else if (kind === 'krolik') {
-      // Skoczny ksylofon (średni, sprężysty)
-      playTone(659.3, 0.14, 'triangle', 784.0, 0.28);
-      playTone(1318.5, 0.09, 'sine', null, 0.1);
+      // Ciepły drewniany ksylofon (E5, krótki i miły dla ucha)
+      playTone(659.3, 0.2, 'sine', null, 0.13);
+      playTone(659.3, 0.1, 'triangle', null, 0.035);
     } else {
-      // Ciepły, wyraźny basik Misia (z oktawą, żeby był głośny też na głośnikach laptopa/telefonu)
-      playTone(261.6, 0.28, 'triangle', 293.7, 0.3);
-      playTone(523.3, 0.22, 'sine', 587.3, 0.14);
+      // Przytulna marimba Misia (C4 + delikatna oktawa C5, wyraźna też na telefonie)
+      playTone(261.6, 0.32, 'sine', null, 0.17);
+      playTone(523.3, 0.22, 'sine', null, 0.055);
     }
   }
 
   function playFanfare() {
     [523.3, 659.3, 784.0, 1046.5].forEach((f, i) =>
-      setTimeout(() => playTone(f, 0.2, 'triangle', null, 0.24), i * 100)
+      setTimeout(() => playTone(f, 0.26, 'sine', null, 0.11), i * 105)
     );
   }
 
   function playOops() {
-    playTone(300, 0.24, 'sawtooth', 175, 0.14);
+    playTone(280, 0.24, 'sine', 210, 0.1);
   }
 
   const memoryBest = {};
@@ -117,6 +121,7 @@
         clone.classList.remove('is-excited');
         clone.removeAttribute('data-przytulak-bound');
         clone.removeAttribute('data-pg-easter-bound');
+        clone.querySelectorAll('.p-snow-dust').forEach((n) => n.remove());
         map[name] = clone.outerHTML;
       }
     });
@@ -431,12 +436,12 @@
     }
 
     // ========================================================================
-    // GRA 1: SKACZĄCY ZAJĄCZEK (styl Google Dino — meta przy tęczy 450 m!)
+    // GRA 1: SKACZĄCY ZAJĄCZEK (styl Google Dino — meta przy tęczy 500 m!)
     // ========================================================================
     function initZajaczek() {
-      const GOAL_DIST = 450;
-      const MAX_LIVES = 3;
-      modesEl.innerHTML = `<span class="pg-stat">Serduszka: <strong data-z-lives>❤️❤️❤️</strong></span>`;
+      const GOAL_DIST = 500;
+      const MAX_LIVES = 4;
+      modesEl.innerHTML = `<span class="pg-stat">Serduszka: <strong data-z-lives>❤️❤️❤️❤️</strong></span>`;
       statsEl.innerHTML = `
         <span class="pg-stat">Dystans: <strong data-z-dist>0</strong> / ${GOAL_DIST} m</span>
         <span class="pg-stat">Gwiazdki: <strong data-z-stars>0</strong></span>
@@ -446,7 +451,7 @@
       msgEl.textContent = `Spacja, klik albo dotyk = skok Zajączka! Masz ${MAX_LIVES} serduszka — dobiegnij do tęczy na ${GOAL_DIST} m.`;
       showStartOverlay(
         '🐰 Skaczący Zajączek',
-        `Przeskakuj klocki i kałuże (Spacja / klik / dotyk), zbieraj gwiazdki i dobiegnij do Tęczy na ${GOAL_DIST} m! Masz 3 serduszka.`
+        `Przeskakuj klocki i kałuże (Spacja / klik / dotyk), zbieraj gwiazdki i dobiegnij do Tęczy na ${GOAL_DIST} m! Masz ${MAX_LIVES} serduszka.`
       );
 
       const canvas = mountEl.querySelector('canvas');
@@ -465,7 +470,7 @@
       let stars = 0;
       let lives = MAX_LIVES;
       let invulnFrames = 0;
-      let speed = 4.2;
+      let speed = 3.7;
       let bunnyY = groundY();
       let vy = 0;
       let jumps = 0;
@@ -630,9 +635,9 @@
         if (!running) return;
         const GY = groundY();
         const BX = bunnyX();
-        const scaleSpeed = W < 440 ? 0.78 : 1;
-        speed = Math.min(7.2, 4.2 + dist * 0.0068) * scaleSpeed;
-        dist += (speed / scaleSpeed) * 0.055;
+        const scaleSpeed = W < 440 ? 0.8 : 1;
+        speed = Math.min(5.9, 3.7 + dist * 0.0044) * scaleSpeed;
+        dist += (speed / scaleSpeed) * 0.062;
         distEl.textContent = String(Math.min(GOAL_DIST, Math.round(dist)));
 
         vy += 0.6;
@@ -668,7 +673,7 @@
             if (Math.random() < 0.6) {
               addStarSafe(obs.x + obs.w / 2, GY - 80);
             }
-            spawnCd = Math.max(60, 102 - dist * 0.08) + Math.random() * 32;
+            spawnCd = Math.max(72, 112 - dist * 0.065) + Math.random() * 34;
           }
           starCd -= 1;
           if (starCd <= 0) {
@@ -743,7 +748,7 @@
         lives = MAX_LIVES;
         invulnFrames = 0;
         renderLives();
-        speed = 4.2;
+        speed = 3.7;
         bunnyY = groundY();
         vy = 0;
         jumps = 0;
