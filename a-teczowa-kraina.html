@@ -472,5 +472,36 @@ footer small{opacity:.55}
   <small>© 2026 Niepubliczne Przedszkole „Przytulanka" w Sulejówku</small>
 </footer>
 
+<aside class="mockup-dock" aria-label="Nawigacja podglądu wariantów">
+  <a class="md-back" href="index.html" title="Wróć do strony głównej porównania">← <span class="md-full">Wróć do wyboru</span><span class="md-short">Wróć</span></a>
+  <span class="md-sep" aria-hidden="true"></span>
+  <a class="md-tab is-active" href="a-teczowa-kraina.html" aria-current="page" title="Wariant A — Tęczowa kraina">A</a>
+  <a class="md-tab" href="b-domowe-cieplo.html" title="Wariant B — Domowe ciepło">B</a>
+  <a class="md-tab" href="c-wesola-wycinanka.html" title="Wariant C — Wesoła wycinanka">C</a>
+  <a class="md-tab md-anim" href="animacje/index.html" title="Animowane Przytulaki i gierki">✨ <span class="md-full">Animacje</span></a>
+</aside>
+<style>
+.mockup-dock{position:fixed;left:16px;bottom:16px;z-index:1200;display:inline-flex;align-items:center;gap:5px;
+  padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+  border:1.5px solid rgba(106,20,133,.18);box-shadow:0 10px 28px rgba(42,25,54,.22);
+  font-family:'Nunito',system-ui,sans-serif;font-size:13.5px;line-height:1}
+.mockup-dock a{text-decoration:none;font-weight:700;border-radius:999px;transition:.18s;white-space:nowrap}
+.mockup-dock .md-back{background:#6A1485;color:#fff;padding:8px 13px;display:inline-flex;align-items:center;gap:5px}
+.mockup-dock .md-back:hover{background:#82B900}
+.mockup-dock .md-short{display:none}
+.mockup-dock .md-sep{width:1px;height:20px;background:rgba(106,20,133,.16);margin:0 2px}
+.mockup-dock .md-tab{color:#4E0E63;padding:7px 10px}
+.mockup-dock .md-tab:hover{background:#F3E8FA}
+.mockup-dock .md-tab.is-active{background:#EDE0F7;color:#6A1485;box-shadow:inset 0 0 0 1.5px rgba(106,20,133,.32)}
+.mockup-dock .md-anim{padding:7px 11px}
+@media (max-width:560px){
+  .mockup-dock{left:10px;bottom:10px;padding:5px 6px;gap:3px;font-size:12.5px}
+  .mockup-dock .md-back{padding:7px 11px}
+  .mockup-dock .md-full{display:none}
+  .mockup-dock .md-short{display:inline}
+  .mockup-dock .md-tab{padding:6px 9px}
+}
+</style>
+
 </body>
 </html>
