@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Przytulanka - 3 kierunki graficzne do wyboru</title>
+<title>Przedszkole Przytulanka — projekty nowej strony</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -23,15 +26,23 @@ header p{color:#6B6076;max-width:640px;margin:0 auto;font-size:16.5px;line-heigh
 .card .thumb:hover .peek{opacity:1}
 .card .body{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
 .card h2{font-size:21px}
-.card .desc{font-size:15px;line-height:1.6;color:#57506?}
-.card .desc{color:#575061}
+.card .desc{font-size:15px;line-height:1.6;color:#575061}
 .card ul{margin:0 0 0 18px;font-size:14.5px;line-height:1.7;color:#575061}
 .card a.go{margin-top:auto;display:inline-block;text-align:center;text-decoration:none;font-weight:700;
   background:#6A1485;color:#fff;padding:13px 20px;border-radius:14px;transition:.2s}
 .card a.go:hover{background:#82B900}
-footer{max-width:1100px;margin:48px auto 0;text-align:center;color:#6B6076;font-size:15px;line-height:1.8}
+.feature-card{max-width:1240px;margin:34px auto 0;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 38px rgba(106,20,133,.14);border:2px solid rgba(106,20,133,.18);display:grid;grid-template-columns:minmax(280px,430px) minmax(0,1fr)}
+.feature-card .thumb{height:100%;min-height:260px;background:linear-gradient(180deg,#FFF7EB 0%,#FFFFFF 100%);padding:12px}
+.feature-card .thumb img{object-fit:contain;object-position:center;border-radius:14px}
+.feature-badge{display:inline-block;align-self:flex-start;background:#FFF3C4;color:#8A5200;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;letter-spacing:.03em;text-transform:uppercase}
+.feature-card a.go{background:#EF7F1A}
+.feature-card a.go:hover{background:#6A1485}
+.questions{max-width:1240px;margin:28px auto 0;background:#EDE7F3;border-radius:20px;padding:24px 28px;color:#2A1936}
+.questions h3{font-size:18px;margin-bottom:10px;color:#6A1485}
+.questions ol{margin:0 0 0 20px;line-height:1.75;font-size:15px;color:#3E3349}
+footer{max-width:1100px;margin:40px auto 0;text-align:center;color:#6B6076;font-size:15px;line-height:1.8}
 code{background:#EDE7F3;padding:2px 7px;border-radius:6px;font-size:13.5px}
-@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:900px){.grid,.feature-card{grid-template-columns:1fr}.feature-card .thumb{height:220px}}
 </style>
 </head>
 <body>
@@ -86,6 +97,34 @@ code{background:#EDE7F3;padding:2px 7px;border-radius:6px;font-size:13.5px}
     </div>
   </div>
 </div>
+
+<section class="card feature-card" aria-label="Dodatek: animacje i ukryte gierki">
+  <a class="thumb" href="animacje/index.html">
+    <img src="assets/thumb-animacje.jpg" alt="Podgląd animowanych Przytulaków">
+    <span class="peek">Kliknij, aby przetestować animacje i ukryte gierki</span>
+  </a>
+  <div class="body">
+    <span class="feature-badge">✨ Nowość do przetestowania</span>
+    <h2>Animowane Przytulaki, pory roku i ukryte gierki</h2>
+    <p class="desc">Propozycja żywych, lekkich animacji z naszych oryginalnych wektorów (Kaczuszka, Zajączek, Miś) — do wpięcia w wybrany wyżej wariant A, B lub C. Wszystko działa na komputerze i na telefonie.</p>
+    <ul>
+      <li><strong>3 poziomy ruchu:</strong> spokojny odpoczynek, lekkie zaciekawienie po najechaniu i podskok po kliknięciu</li>
+      <li><strong>Integracja ze stroną:</strong> przytulaki zaglądające w menu, przy zakładkach grup, w rozwijanych pytaniach i przycisku „Na górę”</li>
+      <li><strong>4 pory roku:</strong> wiosenne kwiatki i drzewka, letnie słoneczko z dmuchawcami, jesienne listki i zimowa śnieżna pierzynka</li>
+      <li><strong>Ukryte mini-gry dla chętnych (Easter Egg):</strong> kliknij 5× wybranego przytulaka (albo linki w stopce) — każda gra ma zdrowy, krótki koniec i spersonalizowany dyplomik PNG!</li>
+    </ul>
+    <a class="go" href="animacje/index.html">Otwórz podgląd animacji i gierek</a>
+  </div>
+</section>
+
+<section class="questions">
+  <h3>O czym warto porozmawiać przy wyborze?</h3>
+  <ol>
+    <li><strong>Który styl główny strony</strong> najbardziej pasuje do Przedszkola Przytulanka — wariant <strong>A</strong>, <strong>B</strong> czy <strong>C</strong>?</li>
+    <li><strong>Które efekty animacji</strong> warto przenieść na gotową stronę (np. menu z przytulakami, zakładki grup, pory roku, przycisk „Na górę”)?</li>
+    <li><strong>Czy ukryte mini-gry z dyplomikami</strong> to fajny dodatek dla rodziców odwiedzających stronę z dziećmi?</li>
+  </ol>
+</section>
 
 <footer>
   <p>To są makiety strony głównej - podstrony (oferta, grupy, galeria, kadra, statut) powstaną w wybranej stylistyce.<br>
